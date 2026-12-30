@@ -97,6 +97,33 @@ class StyleTests(unittest.TestCase):
         with ZipFile(self.path, 'a') as z:
             z.writestr('ppt/fonts/synthetic.fntdata', b'synthetic-not-a-real-font')
         self.assertIn('embedded_font_present', self.codes(profile={'forbid_embedded_fonts': True}))
+    def test_clinical_profile_declares_bilingual_fonts(self):
+        profile = json.loads((SCRIPT.parents[1] / 'profiles/clinical-academic.json').read_text(encoding='utf-8'))
+        font = profile['font']
+        self.assertEqual(font['east_asian_family'], '华文楷体')
+        self.assertEqual(font['latin_family'], 'Anthropic Serif Web Text')
+        self.assertEqual(font['latin_source_filename'], 'AnthropicSerifWebText.ttf')
+        runs = (
+            '<a:r><a:rPr sz="900" b="0" u="none">'
+            '<a:latin typeface="Anthropic Serif Web Text"/>'
+            '<a:ea typeface="华文楷体"/>'
+            '<a:cs typeface="Anthropic Serif Web Text"/>'
+            '</a:rPr><a:t>Synthetic title | </a:t></a:r>'
+            '<a:r><a:rPr sz="900" b="1" u="none">'
+            '<a:hlinkClick r:id="rRef"/>'
+            '<a:latin typeface="Anthropic Serif Web Text"/>'
+            '<a:ea typeface="华文楷体"/>'
+            '<a:cs typeface="Anthropic Serif Web Text"/>'
+            '</a:rPr><a:t>Example Journal</a:t></a:r>'
+            '<a:r><a:rPr sz="900" b="0" u="none">'
+            '<a:latin typeface="Anthropic Serif Web Text"/>'
+            '<a:ea typeface="华文楷体"/>'
+            '<a:cs typeface="Anthropic Serif Web Text"/>'
+            '</a:rPr><a:t>, 2026.</a:t></a:r>'
+        )
+        self.make(runs=runs)
+        report = lint.audit(self.path, profile={'reference_pt': 9})
+        self.assertEqual(report['errors'], 0)
 
 if __name__ == '__main__':
     unittest.main()

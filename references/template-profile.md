@@ -6,7 +6,7 @@
 2. **可选profile**：用户明确沿用某套模板时，采用该模板的字号、边界和组件规则。
 3. **当次素材与科学内容**：题目、数字、论文、图、模型、日期和署名，仅属于当前任务，不提交到公共Skill。
 
-[clinical-academic.json](../profiles/clinical-academic.json)是已确认的蓝白学术模板profile。它记录16:9页面、华文楷体、#074591、导航14 pt、页脚9 pt、标题24 pt及少量测量边界。**它不是模板PPTX本身**；必须由用户提供真实模板和必要字体/校标。仓库只存参数，不能从参数重新伪造原模板。基金评审的文字、图件与短引规则按[基金评审说明](grant-review-presentations.md)覆盖对应通用范式，不直接继承不适用的引用结构。
+[clinical-academic.json](../profiles/clinical-academic.json)是已确认的蓝白学术模板profile。它记录16:9页面、中文华文楷体（`a:ea`）与英文/数字 `Anthropic Serif Web Text`（`AnthropicSerifWebText.ttf`，`a:latin`/`a:cs`）的双语搭配、#074591、导航14 pt、页脚9 pt、标题24 pt及少量测量边界。OOXML中须分别写入 `a:ea` 与 `a:latin`，避免单一字体覆盖。**它不是模板PPTX本身**；必须由用户提供真实模板和必要字体/校标。仓库只存参数，不能从参数重新伪造原模板。基金评审的文字、图件与短引规则按[基金评审说明](grant-review-presentations.md)覆盖对应通用范式，不直接继承不适用的引用结构。
 
 ## 应用流程
 
