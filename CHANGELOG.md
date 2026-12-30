@@ -1,5 +1,17 @@
 # Changelog
 
+## 2.3.0 — 2026-12-30
+
+### 更新
+
+- 明确默认双语字体搭配：中文**华文楷体**（`a:ea`，如 `STKAITI.TTF`）+ 英文/数字 **`Anthropic Serif Web Text`**（`a:latin`/`a:cs`，对应本地 `AnthropicSerifWebText.ttf`）；更新 `clinical-academic.json` 配置字段、`SKILL.md`、`visual-language.md` 与 `template-profile.md`。
+- 补充 OOXML 双语分开写入（`a:ea` 与 `a:latin`/`a:cs`）、内部 family 核验、新建图表逐字形回退，以及希腊字母/特殊符号（如 `κ`）缺字时按 run 显式回退至兼容字体的指引；明确论文截图保留原字形。
+- 新增合成单元测试 `test_clinical_profile_declares_bilingual_fonts`，覆盖配置字段与显式双语 `<a:latin>`/`<a:ea>` 结构的只读检查。
+
+### 验证边界
+
+仓库合成回归测试通过，未引入任何字体二进制、个人演示、研究图或私人数据。结构测试仅验证配置字段与 OOXML 规则，不代表异机字体已安装、字体许可已核验或任意放映软件渲染完全一致。
+
 ## 2.2.0 — 2026-10-30
 
 ### 新增

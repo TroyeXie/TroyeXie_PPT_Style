@@ -1,10 +1,21 @@
 {
   "profile_id": "clinical-academic-v2",
-  "version": "2.2.0",
+  "version": "2.3.0",
   "scope": "明确选用已确认的蓝白学术模板时使用；不自动覆盖其他模板",
   "units": "inches; font sizes in points",
   "slide_size": {"width": 13.3333333333, "height": 7.5},
-  "font": {"preferred_family": "华文楷体", "recognized_aliases": ["STKaiti", "华文楷体"], "source": "用户在当前任务提供，仓库不分发字体", "apply_to_new_figures": true, "preserve_source_image_fonts": true},
+  "font": {
+    "preferred_family": "华文楷体",
+    "recognized_aliases": ["STKaiti", "华文楷体"],
+    "east_asian_family": "华文楷体",
+    "east_asian_aliases": ["STKaiti", "华文楷体"],
+    "latin_family": "Anthropic Serif Web Text",
+    "latin_aliases": ["Anthropic Serif Web Text", "Anthropic Serif Web"],
+    "latin_source_filename": "AnthropicSerifWebText.ttf",
+    "source": "用户在当前任务本地提供（如 STKAITI.TTF 与 AnthropicSerifWebText.ttf），仓库不分发字体",
+    "apply_to_new_figures": true,
+    "preserve_source_image_fonts": true
+  },
   "colors": {"accent": "#074591", "text": "#000000", "active_navigation_text": "#FFFFFF"},
   "navigation_pt": 14,
   "reference_pt": 9,
